@@ -117,7 +117,7 @@
       <!-- Filtros por categoría -->
       <div class="flex flex-wrap gap-2" id="filter-buttons">
         <button data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-medium bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 transition">
-          Todos (6)
+          Todos (7)
         </button>
         <button data-filter="web" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-900 text-slate-400 border border-slate-800 hover:text-white transition">
           Web Full-Stack
@@ -495,6 +495,28 @@
           { label: 'Ver en GitHub', url: 'https://github.com/davidq2210', primary: true, icon: 'github' },
           { label: 'Correo de Contacto', url: 'mailto:querkro@gmail.com?subject=Consulta%20sobre%20Public%20Drivetech', primary: false, icon: 'mail' }
         ]
+      },
+      {
+        id: 'webdeportes',
+        title: 'WebDeportes — Marcadores & Predicciones',
+        category: 'web',
+        categoryLabel: 'Web Full-Stack',
+        summary: 'Plataforma multideporte de marcadores en vivo y análisis probabilístico que cruza pronósticos de Vitisport y Forebet mediante fuzzy matching y detección de consenso.',
+        description: 'Aplicación Full-Stack con backend asíncrono en FastAPI (Python) y frontend reactivo en React + Vite. Integra datos en tiempo real de fútbol, baloncesto y voleibol, fusionando predicciones multi-jornada de Vitisport y Forebet mediante coincidencia difusa de equipos, detección automática de consenso (CONSENSO / MAX %), control de rate-limiting con caché y vistas ordenables por liga o porcentaje de probabilidad.',
+        note: 'Entorno local / bajo demanda. Demostración funcional en vivo disponible bajo solicitud directa.',
+        tags: ['React', 'Vite', 'FastAPI', 'Python', 'Tailwind CSS'],
+        videoSrc: 'media/webdeportes-demo.mp4',
+        images: ['media/webdeportes-1.webp'],
+        architecture: [
+          { layer: 'Frontend Reactivo', detail: 'React + Vite + Tailwind CSS con vistas ordenables por liga o porcentaje de probabilidad' },
+          { layer: 'Backend Asíncrono', detail: 'FastAPI (Python) con fuzzy matching de equipos y detección automática de consenso (CONSENSO / MAX %)' },
+          { layer: 'Fuentes & Caché', detail: 'Fusión multi-jornada de Vitisport y Forebet con control de rate-limiting y caché en memoria' }
+        ],
+        mockupType: 'webdeportes',
+        links: [
+          { label: 'Solicitar Demo en Vivo', url: 'mailto:querkro@gmail.com?subject=Solicitud%20de%20Demo%20-%20WebDeportes', primary: true, icon: 'mail' },
+          { label: 'Ver en GitHub', url: 'https://github.com/davidq2210', primary: false, icon: 'github' }
+        ]
       }
     ];
 
@@ -579,6 +601,50 @@
               </div>
             </div>
             ${helper('/media/quant-1.webp')}
+          </div>`;
+      }
+      if (type === 'webdeportes') {
+        return `
+          <div class="w-full ${pad} flex flex-col items-center justify-center bg-gradient-to-br from-slate-900 to-slate-950">
+            <div class="w-full max-w-md bg-slate-900 border border-slate-700 rounded-xl p-3 space-y-2.5 text-xs font-mono shadow-lg">
+              <div class="flex justify-between items-center">
+                <span class="text-emerald-400 flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> WEBDEPORTES • LIVE
+                </span>
+                <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">CONSENSO 84%</span>
+              </div>
+              <div class="p-2 rounded-lg bg-slate-800/80 border border-slate-700/80 space-y-1.5">
+                <div class="flex justify-between items-center text-[11px]">
+                  <span class="text-white font-semibold">Real Madrid vs Girona</span>
+                  <span class="text-[10px] text-amber-300">MAX 86%</span>
+                </div>
+                <div class="space-y-1 text-[10px]">
+                  <div class="flex items-center gap-2">
+                    <span class="w-9 text-sky-400">VITI</span>
+                    <div class="flex-1 h-1.5 rounded-full bg-slate-950 overflow-hidden">
+                      <div class="h-full bg-sky-400 rounded-full" style="width: 82%"></div>
+                    </div>
+                    <span class="w-8 text-right text-slate-300">82%</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="w-9 text-emerald-400">FORE</span>
+                    <div class="flex-1 h-1.5 rounded-full bg-slate-950 overflow-hidden">
+                      <div class="h-full bg-emerald-400 rounded-full" style="width: 86%"></div>
+                    </div>
+                    <span class="w-8 text-right text-slate-300">86%</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex justify-between items-center px-2 py-1.5 rounded bg-slate-800/50 border border-slate-800 text-[10px]">
+                <span class="text-slate-300">Lakers vs Celtics</span>
+                <div class="flex items-center gap-2">
+                  <span class="text-sky-400">VITI 74%</span>
+                  <span class="text-emerald-400">FORE 78%</span>
+                  <span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">CONSENSO</span>
+                </div>
+              </div>
+            </div>
+            ${helper('/media/webdeportes-1.webp')}
           </div>`;
       }
       if (type === 'drivetech') {
