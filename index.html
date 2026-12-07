@@ -5,321 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>David Quereguan | Ingeniería de Sistemas & Desarrollo Full-Stack</title>
   <meta name="description" content="Portafolio técnico de David Quereguan: Aplicaciones Web Full-Stack, Apps Android nativas en Kotlin y Sistemas de Análisis Cuantitativo." />
-
-  <!-- Google Fonts: Archivo (Display) + Inter (Body) + JetBrains Mono (Technical Indices & Figures) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS CDN (Cero paso de compilación para Cloudflare Pages y Vercel) -->
+  
+  <!-- Tailwind CSS CDN (Cero configuración de build para Vercel) -->
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <style>
-    /* Hallmark · theme: custom · idea: "Dark Swiss technical ledger for full-stack software, native Android and infrastructure systems" · vibe: "editorial, exact, charcoal, technical emerald, hairline grid" · genre: modern-minimal · posture: restrained · paper: dark · display: grotesk-sans Archivo · accent: chromatic-green · hero: Stage · nav: edge-aligned · footer: colophon · shape: Swiss Grid Portfolio · mode: redesign · depth: full · copy: verbatim · v2.0.0 */
-    /* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: S, avoided generic card tiles by structuring projects 01-07 and infrastructure 01-04 as an indexed Swiss matrix */
-
-    :root {
-      --color-ground: #0A0A0C;
-      --color-panel: #121316;
-      --color-panel-2: #181A1F;
-      --color-rule: #23252C;
-      --color-rule-strong: #343842;
-      --color-ink: #F2F3F5;
-      --color-ink-2: #C4C7D0;
-      --color-muted: #9298A6;
-      --color-accent: #10B981;
-      --color-accent-bright: #34D399;
-      --color-accent-ink: #07140F;
-      --color-accent-soft: #0E221B;
-      --color-focus: #34D399;
-      --color-sky: #38BDF8;
-      --color-sky-soft: #102430;
-      --color-amber: #F59E0B;
-      --color-amber-soft: #291F0B;
-      --color-rose: #FB7185;
-      --color-rose-soft: #2B1218;
-
-      --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
-      --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
-      --font-outlier: "JetBrains Mono", ui-monospace, monospace;
-      --font-mono: var(--font-outlier);
-
-      --space-3xs: 2px;
-      --space-2xs: 4px;
-      --space-xs: 8px;
-      --space-sm: 12px;
-      --space-md: 16px;
-      --space-lg: 24px;
-      --space-xl: 40px;
-      --space-2xl: 64px;
-      --space-3xl: 96px;
-
-      --radius-panel: 2px;
-      --radius-control: 2px;
-
-      --dur-micro: 120ms;
-      --dur-short: 200ms;
-      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-
-      --z-base: 1;
-      --z-sticky-nav: 300;
-      --z-modal: 400;
-      --z-toast: 500;
-    }
-
-    [hidden] {
-      display: none !important;
-    }
-
-    html {
-      overflow-x: clip;
-      scroll-padding-top: 80px;
-      scrollbar-color: var(--color-rule-strong) var(--color-ground);
-    }
-
-    body {
-      overflow-x: clip;
-      background-color: var(--color-ground);
-      color: var(--color-ink);
-      font-family: var(--font-body);
-      font-size: 16px;
-      line-height: 1.55;
-      font-synthesis: none;
-      caret-color: var(--color-accent-bright);
-    }
-
-    ::selection {
-      background-color: var(--color-accent);
-      color: var(--color-accent-ink);
-    }
-
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: var(--color-ground); }
-    ::-webkit-scrollbar-thumb { background: var(--color-rule); }
-    ::-webkit-scrollbar-thumb:hover { background: var(--color-rule-strong); }
-
-    h1, h2, h3, h4 {
-      font-family: var(--font-display);
-      text-wrap: balance;
-      overflow-wrap: break-word;
-      min-width: 0;
-    }
-
-    p {
-      text-wrap: pretty;
-    }
-
-    .tabular-nums {
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Enlace saltar al contenido */
-    .skip-link {
-      position: absolute;
-      left: var(--space-md);
-      top: -100px;
-      z-index: var(--z-toast);
-      padding: var(--space-xs) var(--space-md);
-      background-color: var(--color-accent);
-      color: var(--color-accent-ink);
-      font-family: var(--font-body);
-      font-size: 14px;
-      font-weight: 500;
-      border-radius: var(--radius-control);
-    }
-    .skip-link:focus-visible {
-      top: var(--space-md);
-      outline: 2px solid var(--color-focus);
-      outline-offset: 2px;
-    }
-
-    /* Foco instantáneo universal */
-    a:focus-visible,
-    button:focus-visible,
-    [tabindex]:focus-visible {
-      outline: 2px solid var(--color-focus);
-      outline-offset: 2px;
-      transition: none;
-    }
-
-    /* Botones y controles Swiss */
-    .swiss-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: var(--space-xs);
-      min-height: 44px;
-      padding: 0 var(--space-lg);
-      border-radius: var(--radius-control);
-      font-family: var(--font-body);
-      font-size: 14px;
-      font-weight: 500;
-      white-space: nowrap;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
-    }
-    .swiss-btn:active {
-      transform: translateY(1px);
-    }
-    .swiss-btn:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-      transform: none;
-    }
-
-    .swiss-btn--primary {
-      background-color: var(--color-accent);
-      border-color: var(--color-accent);
-      color: var(--color-accent-ink);
-    }
-    .swiss-btn--primary:hover {
-      background-color: var(--color-accent-bright);
-      border-color: var(--color-accent-bright);
-    }
-
-    .swiss-btn--quiet {
-      background-color: transparent;
-      border-color: var(--color-rule-strong);
-      color: var(--color-ink);
-    }
-    .swiss-btn--quiet:hover {
-      background-color: var(--color-panel-2);
-      border-color: var(--color-muted);
-    }
-
-    /* Filtros de categoría */
-    .filter-btn {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      padding: 0 var(--space-md);
-      border-radius: var(--radius-control);
-      font-family: var(--font-body);
-      font-size: 14px;
-      font-weight: 500;
-      white-space: nowrap;
-      background-color: transparent;
-      color: var(--color-ink-2);
-      border: 1px solid var(--color-rule);
-      cursor: pointer;
-      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
-    }
-    .filter-btn:hover {
-      color: var(--color-ink);
-      border-color: var(--color-rule-strong);
-      background-color: var(--color-panel);
-    }
-    .filter-btn:active {
-      transform: translateY(1px);
-    }
-    .filter-btn:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-      transform: none;
-    }
-    .filter-btn.is-active {
-      background-color: transparent;
-      color: var(--color-accent-bright);
-      border-color: var(--color-accent);
-    }
-
-    /* Pestañas del modal */
-    .modal-tab {
-      display: inline-flex;
-      align-items: center;
-      min-height: 40px;
-      padding: 0 var(--space-md);
-      border-radius: var(--radius-control);
-      font-family: var(--font-body);
-      font-size: 14px;
-      font-weight: 500;
-      white-space: nowrap;
-      color: var(--color-muted);
-      background-color: transparent;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
-    }
-    .modal-tab:hover {
-      color: var(--color-ink);
-      background-color: var(--color-panel-2);
-    }
-    .modal-tab:active {
-      transform: translateY(1px);
-    }
-    .modal-tab:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-      transform: none;
-    }
-    .modal-tab.is-active {
-      background-color: transparent;
-      color: var(--color-accent-bright);
-      border-color: var(--color-accent);
-    }
-
-    /* Tarjeta de proyecto Swiss Grid */
-    .project-card {
-      background-color: var(--color-panel);
-      color: var(--color-ink);
-      border: 1px solid var(--color-rule);
-      border-radius: var(--radius-panel);
-      cursor: pointer;
-      transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
-    }
-    .project-card:hover {
-      border-color: var(--color-accent);
-      background-color: var(--color-panel-2);
-      color: var(--color-ink);
-    }
-    .project-card:active {
-      transform: translateY(1px);
-    }
-    .project-card__overlay {
-      background-color: var(--color-ground);
-      color: var(--color-ink);
-      opacity: 0;
-      transition: opacity var(--dur-short) var(--ease-out);
-    }
-    .project-card:hover .project-card__overlay,
-    .project-card:focus-visible .project-card__overlay {
-      opacity: 0.88;
-    }
-
-    /* Retícula arquitectónica sutil para áreas de vista previa */
-    .swiss-stage-bg {
-      background-color: var(--color-ground);
-      background-image:
-        linear-gradient(to right, var(--color-rule) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--color-rule) 1px, transparent 1px);
-      background-size: 32px 32px;
-    }
-
-    /* Reducción de movimiento */
-    @media (prefers-reduced-motion: reduce) {
-      [hidden] {
-      display: none !important;
-    }
-
-    html {
-        scroll-behavior: auto;
-      }
-      .swiss-btn,
-      .filter-btn,
-      .modal-tab,
-      .project-card,
-      .project-card__overlay {
-        transition: none;
-      }
-      .swiss-btn:active,
-      .filter-btn:active,
-      .modal-tab:active,
-      .project-card:active {
-        transform: none;
-      }
-    }
-  </style>
+  
+  <!-- Fuente Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
   <script>
     tailwind.config = {
@@ -327,377 +20,343 @@
       theme: {
         extend: {
           fontFamily: {
-            display: ['var(--font-display)'],
-            sans: ['var(--font-body)'],
-            mono: ['var(--font-mono)'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
-            ground: 'var(--color-ground)',
-            panel: 'var(--color-panel)',
-            'panel-2': 'var(--color-panel-2)',
-            rule: 'var(--color-rule)',
-            'rule-strong': 'var(--color-rule-strong)',
-            ink: 'var(--color-ink)',
-            'ink-2': 'var(--color-ink-2)',
-            muted: 'var(--color-muted)',
-            accent: 'var(--color-accent)',
-            'accent-bright': 'var(--color-accent-bright)',
-            'accent-ink': 'var(--color-accent-ink)',
-            'accent-soft': 'var(--color-accent-soft)',
-            'sky-data': 'var(--color-sky)',
-            'sky-soft': 'var(--color-sky-soft)',
-            'amber-data': 'var(--color-amber)',
-            'amber-soft': 'var(--color-amber-soft)',
-            'rose-data': 'var(--color-rose)',
-            'rose-soft': 'var(--color-rose-soft)',
+            slate: {
+              850: '#151e2e',
+              900: '#0f172a',
+              950: '#090d16',
+            }
           }
         }
       }
-    };
+    }
   </script>
+
+  <style>
+    /* Scrollbar discreta */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #090d16; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+
+    /* Cuadrícula sutil de fondo */
+    .bg-grid {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+  </style>
 </head>
-<body class="bg-ground text-ink font-sans antialiased">
+<body class="bg-slate-950 text-slate-200 font-sans antialiased bg-grid selection:bg-emerald-500/30 selection:text-emerald-200">
 
-  <a href="#contenido" class="skip-link">Saltar al contenido</a>
-
-  <!-- Barra de Navegación Superior -->
-  <header class="sticky top-0 z-[300] bg-ground border-b border-rule">
-    <div class="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-4">
-      <a href="#inicio" class="inline-flex items-center gap-2.5 text-ink hover:text-accent-bright transition-colors duration-200 whitespace-nowrap" aria-label="Inicio davidq2210.dev">
-        <span class="w-2.5 h-2.5 bg-accent inline-block shrink-0" aria-hidden="true"></span>
-        <span class="font-display font-bold text-base tracking-tight">davidq2210.dev</span>
+  <!-- Navbar Superior -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-slate-950/80 border-b border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5 font-mono text-sm font-semibold text-white">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>davidq2210<span class="text-emerald-400">.dev</span></span>
       </a>
-
-      <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-7 text-sm font-medium text-ink-2">
-        <a href="#proyectos" class="hover:text-ink transition-colors duration-200 whitespace-nowrap py-2">Proyectos</a>
-        <a href="#trayectoria" class="hover:text-ink transition-colors duration-200 whitespace-nowrap py-2">Infraestructura</a>
-        <a href="#stack" class="hover:text-ink transition-colors duration-200 whitespace-nowrap py-2">Capacidades</a>
-        <a href="#contacto" class="hover:text-ink transition-colors duration-200 whitespace-nowrap py-2">Contacto</a>
+      
+      <nav class="hidden md:flex items-center gap-8 text-sm text-slate-400">
+        <a href="#proyectos" class="hover:text-white transition">Proyectos</a>
+        <a href="#trayectoria" class="hover:text-white transition">Trayectoria</a>
+        <a href="#stack" class="hover:text-white transition">Stack Técnico</a>
+        <a href="#contacto" class="hover:text-white transition">Contacto</a>
       </nav>
 
       <div class="flex items-center gap-3">
         <a href="https://github.com/davidq2210" target="_blank" rel="noopener noreferrer"
-           class="swiss-btn swiss-btn--quiet !min-h-[38px] !px-4">
-          <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-          <span>GitHub</span>
+           class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-xs font-medium text-slate-200 transition">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub
         </a>
       </div>
     </div>
   </header>
 
-  <main id="contenido">
-    <!-- Hero Editorial Técnico / Dark Swiss Grid -->
-    <section id="inicio" class="border-b border-rule">
-      <div class="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-16 lg:py-24">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <div class="lg:col-span-7 min-w-0">
-            <h1 class="text-[clamp(2.85rem,6vw,5.25rem)] font-bold tracking-[-0.035em] leading-[0.98] text-ink max-w-[16ch]">
-              David Quereguan
-            </h1>
-
-            <p class="mt-6 text-lg sm:text-xl text-ink-2 max-w-[46ch] leading-relaxed">
-              Ingeniería de sistemas, software full-stack, apps Android nativas y motores cuantitativos.
-            </p>
-
-            <div class="mt-8 flex flex-wrap items-center gap-3">
-              <a href="#proyectos" class="swiss-btn swiss-btn--primary">
-                Explorar proyectos
-              </a>
-              <a href="#contacto" class="swiss-btn swiss-btn--quiet">
-                Contactar
-              </a>
-            </div>
-          </div>
-
-          <!-- Ficha Técnica Estructural (Sin métricas inventadas) -->
-          <div class="lg:col-span-5 bg-panel border border-rule rounded-[2px]">
-            <div class="px-5 py-3.5 border-b border-rule flex items-center justify-between">
-              <span class="text-sm font-medium text-ink">Ficha operativa</span>
-              <span class="text-xs font-medium tabular-nums text-accent-bright">SYS-07</span>
-            </div>
-            <dl class="divide-y divide-rule text-sm">
-              <div class="px-5 py-3.5 flex items-baseline justify-between gap-4">
-                <dt class="text-muted">Especialidad</dt>
-                <dd class="text-ink font-medium text-right">Ingeniería de Sistemas &amp; Full-Stack</dd>
-              </div>
-              <div class="px-5 py-3.5 flex items-baseline justify-between gap-4">
-                <dt class="text-muted">Trayectoria TI</dt>
-                <dd class="text-ink tabular-nums text-right">+20 años en campo</dd>
-              </div>
-              <div class="px-5 py-3.5 flex items-baseline justify-between gap-4">
-                <dt class="text-muted">Sistemas en catálogo</dt>
-                <dd class="text-accent-bright font-medium tabular-nums text-right">07 proyectos</dd>
-              </div>
-              <div class="px-5 py-3.5 flex items-baseline justify-between gap-4">
-                <dt class="text-muted">Seguridad electrónica</dt>
-                <dd class="text-ink text-right">Dahua y Hikvision (VE y AR)</dd>
-              </div>
-              <div class="px-5 py-3.5 flex items-baseline justify-between gap-4">
-                <dt class="text-muted">Ubicación</dt>
-                <dd class="text-ink text-right">Los Teques, Venezuela</dd>
-              </div>
-            </dl>
-          </div>
-        </div>
+  <!-- Hero Section -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-14 md:pt-24 md:pb-20">
+    <div class="max-w-3xl">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono text-xs mb-6">
+        <span>Ingeniería de Sistemas</span>
+        <span>•</span>
+        <span>+20 años en Infraestructura TI & Desarrollo</span>
       </div>
-    </section>
+      
+      <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white leading-tight mb-6">
+        David Quereguan
+      </h1>
+      
+      <p class="text-lg sm:text-xl text-slate-400 leading-relaxed mb-8">
+        Desarrollo de soluciones de software de extremo a extremo: desde <span class="text-slate-200 font-medium">aplicaciones web Full-Stack</span> y <span class="text-slate-200 font-medium">apps nativas en Android</span> hasta motores de <span class="text-slate-200 font-medium">análisis cuantitativo</span> e infraestructura autohospedada.
+      </p>
 
-    <!-- Sección 01: Catálogo de Proyectos 01 a 07 -->
-    <section id="proyectos" class="py-16 sm:py-24 border-b border-rule">
-      <div class="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
-          <div>
-            <h2 class="text-[clamp(2.15rem,3.6vw,3.25rem)] font-bold tracking-[-0.03em] leading-[1.04] text-ink">
-              Proyectos seleccionados
-            </h2>
-            <p class="mt-3 text-base text-ink-2 max-w-[54ch]">
-              Selecciona una ficha del índice 01 al 07 para abrir el visor con video demo, capturas y arquitectura.
-            </p>
-          </div>
-
-          <!-- Filtros por categoría -->
-          <div class="flex flex-wrap gap-2" id="filter-buttons" role="group" aria-label="Filtrar proyectos por categoría">
-            <button type="button" data-filter="all" aria-pressed="true" class="filter-btn is-active">
-              Todos (7)
-            </button>
-            <button type="button" data-filter="web" aria-pressed="false" class="filter-btn">
-              Web Full-Stack
-            </button>
-            <button type="button" data-filter="android" aria-pressed="false" class="filter-btn">
-              Android APK
-            </button>
-            <button type="button" data-filter="quant" aria-pressed="false" class="filter-btn">
-              Analítica &amp; Quant
-            </button>
-          </div>
-        </div>
-
-        <!-- Cuadrícula Swiss de Proyectos (Renderizada desde JS) -->
-        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="#proyectos" class="px-5 py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm transition shadow-lg shadow-emerald-500/10">
+          Explorar Proyectos
+        </a>
+        <a href="#contacto" class="px-5 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-medium text-sm transition">
+          Contactar
+        </a>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Sección 02: Trayectoria en Hardware, Redes & Seguridad Electrónica -->
-    <section id="trayectoria" class="py-16 sm:py-24 border-b border-rule">
-      <div class="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-12 items-end">
-          <div class="lg:col-span-6">
-            <h2 class="text-[clamp(2.15rem,3.6vw,3.25rem)] font-bold tracking-[-0.03em] leading-[1.04] text-ink">
-              Infraestructura, redes y seguridad
-            </h2>
-          </div>
-          <div class="lg:col-span-6">
-            <p class="text-base text-ink-2 max-w-[56ch] leading-relaxed">
-              Más de veinte años en campo y centro de datos: servidores Linux, fibra óptica, soporte técnico de computadoras y seguridad electrónica.
-            </p>
-          </div>
-        </div>
-
-        <ol class="grid grid-cols-1 md:grid-cols-2 border-t border-l border-rule">
-          <li class="bg-panel border-r border-b border-rule p-6 sm:p-8 grid grid-cols-[2.25rem_minmax(0,1fr)] gap-4 items-baseline">
-            <span class="font-mono text-sm font-medium tabular-nums text-accent-bright">01</span>
-            <div class="min-w-0">
-              <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2.5">
-                <h3 class="text-xl font-bold text-ink leading-snug">
-                  Administración de Servidores Linux y Virtualización
-                </h3>
-                <span class="text-xs text-muted">Enterprise</span>
-              </div>
-              <p class="text-sm text-ink-2 leading-relaxed">
-                Instalación, hardening y mantenimiento en Ubuntu Server y Debian. Virtualización con Proxmox VE, KVM y VMware, contenedores Docker y respaldo automatizado.
-              </p>
-              <p class="mt-4 pt-3 border-t border-rule text-xs text-muted">
-                Ubuntu Server, Debian, Proxmox VE, Docker, Bash Scripting
-              </p>
-            </div>
-          </li>
-
-          <li class="bg-panel border-r border-b border-rule p-6 sm:p-8 grid grid-cols-[2.25rem_minmax(0,1fr)] gap-4 items-baseline">
-            <span class="font-mono text-sm font-medium tabular-nums text-accent-bright">02</span>
-            <div class="min-w-0">
-              <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2.5">
-                <h3 class="text-xl font-bold text-ink leading-snug">
-                  Redes, Fibra Óptica y Cableado Estructurado
-                </h3>
-                <span class="text-xs text-muted">Conectividad</span>
-              </div>
-              <p class="text-sm text-ink-2 leading-relaxed">
-                Canalización, conectorización y certificación Cat6/6A y fibra óptica monomodo y multimodo. Switching gestionado, VLANs, enlaces MikroTik/Ubiquiti y VPNs seguras.
-              </p>
-              <p class="mt-4 pt-3 border-t border-rule text-xs text-muted">
-                Fibra Óptica, Cableado Cat6/6A, VLANs &amp; Routing, MikroTik, Ubiquiti
-              </p>
-            </div>
-          </li>
-
-          <li class="bg-panel border-r border-b border-rule p-6 sm:p-8 grid grid-cols-[2.25rem_minmax(0,1fr)] gap-4 items-baseline">
-            <span class="font-mono text-sm font-medium tabular-nums text-accent-bright">03</span>
-            <div class="min-w-0">
-              <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2.5">
-                <h3 class="text-xl font-bold text-ink leading-snug">
-                  Servicio Técnico Integral y Sistemas
-                </h3>
-                <span class="text-xs text-muted">Hardware &amp; OS</span>
-              </div>
-              <p class="text-sm text-ink-2 leading-relaxed">
-                Diagnóstico de hardware, cambio de piezas y reparación de computadoras; software bajo Windows (10 y 11) y Linux (Ubuntu y Mint), máquinas virtuales, routers y switches.
-              </p>
-              <p class="mt-4 pt-3 border-t border-rule text-xs text-muted">
-                Diagnóstico y Reparación, Windows 10 y 11, Linux Ubuntu y Mint, Routers y Switches
-              </p>
-            </div>
-          </li>
-
-          <li class="bg-panel border-r border-b border-rule p-6 sm:p-8 grid grid-cols-[2.25rem_minmax(0,1fr)] gap-4 items-baseline">
-            <span class="font-mono text-sm font-medium tabular-nums text-accent-bright">04</span>
-            <div class="min-w-0">
-              <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2.5">
-                <h3 class="text-xl font-bold text-ink leading-snug">
-                  CCTV, Alarmas y Control de Acceso
-                </h3>
-                <span class="text-xs text-muted">VE &amp; AR</span>
-              </div>
-              <p class="text-sm text-ink-2 leading-relaxed">
-                Instalación y configuración de cámaras de seguridad, alarmas y controles de acceso en marcas Dahua y Hikvision, con proyectos ejecutados en Venezuela y Argentina.
-              </p>
-              <p class="mt-4 pt-3 border-t border-rule text-xs text-muted">
-                CCTV Dahua &amp; Hikvision, Sistemas de Alarmas, Control de Acceso, Monitoreo IP
-              </p>
-            </div>
-          </li>
-        </ol>
+  <!-- Proyectos Estrella -->
+  <section id="proyectos" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 border-t border-slate-800/80">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mb-2">Proyectos Destacados</h2>
+        <p class="text-slate-400 text-sm">Selecciona cualquier proyecto para abrir el visor interactivo con demos en video, capturas y arquitectura.</p>
       </div>
-    </section>
 
-    <!-- Sección 03: Arquitectura & Herramientas (Filas Hairline) -->
-    <section id="stack" class="py-16 sm:py-24">
-      <div class="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
-        <div class="mb-10 sm:mb-12">
-          <h2 class="text-[clamp(2.15rem,3.6vw,3.25rem)] font-bold tracking-[-0.03em] leading-[1.04] text-ink">
-            Arquitectura y herramientas
-          </h2>
-        </div>
-
-        <ol class="border-t border-rule">
-          <li class="py-6 border-b border-rule grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline">
-            <span class="md:col-span-1 font-mono text-sm tabular-nums text-accent-bright">01</span>
-            <h3 class="md:col-span-4 text-xl font-bold text-ink">Full-Stack Moderno</h3>
-            <p class="md:col-span-7 text-base text-ink-2 leading-relaxed">
-              FastAPI, Python, React, TypeScript, Tailwind CSS, Astro, PostgreSQL (Supabase) y APIs REST.
-            </p>
-          </li>
-          <li class="py-6 border-b border-rule grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline">
-            <span class="md:col-span-1 font-mono text-sm tabular-nums text-accent-bright">02</span>
-            <h3 class="md:col-span-4 text-xl font-bold text-ink">Desarrollo Android</h3>
-            <p class="md:col-span-7 text-base text-ink-2 leading-relaxed">
-              Kotlin, Jetpack Compose, Material Design 3, Room Database, arquitectura MVVM y procesamiento offline.
-            </p>
-          </li>
-          <li class="py-6 border-b border-rule grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline">
-            <span class="md:col-span-1 font-mono text-sm tabular-nums text-accent-bright">03</span>
-            <h3 class="md:col-span-4 text-xl font-bold text-ink">Sistemas Cuantitativos</h3>
-            <p class="md:col-span-7 text-base text-ink-2 leading-relaxed">
-              Pipelines de backtesting, telemetría de opciones (Gamma Exposure), perfiles de volumen y delta de mercado.
-            </p>
-          </li>
-          <li class="py-6 border-b border-rule grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline">
-            <span class="md:col-span-1 font-mono text-sm tabular-nums text-accent-bright">04</span>
-            <h3 class="md:col-span-4 text-xl font-bold text-ink">Infraestructura Linux</h3>
-            <p class="md:col-span-7 text-base text-ink-2 leading-relaxed">
-              Administración Ubuntu Server, Docker, redes, despliegues en Cloudflare Pages, Vercel, Render y automatización.
-            </p>
-          </li>
-        </ol>
+      <!-- Filtros por categoría -->
+      <div class="flex flex-wrap gap-2" id="filter-buttons">
+        <button data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-medium bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 transition">
+          Todos (7)
+        </button>
+        <button data-filter="web" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-900 text-slate-400 border border-slate-800 hover:text-white transition">
+          Web Full-Stack
+        </button>
+        <button data-filter="android" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-900 text-slate-400 border border-slate-800 hover:text-white transition">
+          Android APK
+        </button>
+        <button data-filter="quant" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-900 text-slate-400 border border-slate-800 hover:text-white transition">
+          Analítica & Quant
+        </button>
       </div>
-    </section>
-  </main>
+    </div>
 
-  <!-- Footer / Colofón de Contacto -->
-  <footer id="contacto" class="bg-panel border-t border-rule">
-    <div class="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 py-14 sm:py-16">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div>
-          <h2 class="text-2xl sm:text-3xl font-bold text-ink tracking-tight">
-            ¿Tienes un proyecto o consulta técnica?
-          </h2>
-          <p class="mt-2 text-sm sm:text-base text-ink-2 max-w-[54ch]">
-            Disponible para desarrollo de software a medida, consultoría de infraestructura y seguridad electrónica.
-          </p>
+    <!-- Cuadrícula de Proyectos (Se renderiza dinámicamente desde JS) -->
+    <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- Trayectoria en Hardware & Infraestructura -->
+  <section id="trayectoria" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-slate-800/80">
+    <div class="mb-10">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono text-xs mb-3">
+        <span>+20 AÑOS DE EXPERIENCIA PRÁCTICA</span>
+        <span>•</span>
+        <span>EN CAMPO & DATA CENTER</span>
+      </div>
+      <h2 class="text-2xl sm:text-3xl font-bold text-white mb-3">Trayectoria en Infraestructura, Redes & Hardware</h2>
+      <p class="text-slate-400 text-sm max-w-3xl leading-relaxed">
+        Sólida experiencia práctica de más de dos décadas en administración de servidores, tendido y certificación de redes y fibra óptica, soporte técnico integral de computadoras y despliegue de seguridad electrónica (CCTV, alarmas y control de acceso).
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- (a) Administración de Servidores Linux y Virtualización -->
+      <div class="p-6 rounded-xl bg-slate-900/60 border border-slate-800 hover:border-emerald-500/40 transition group">
+        <div class="flex items-center justify-between gap-4 mb-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"/></svg>
+            </div>
+            <div class="text-emerald-400 font-mono text-xs tracking-wider">01 / SERVIDORES & SISTEMAS</div>
+          </div>
+          <span class="text-xs font-mono text-slate-500">Enterprise</span>
         </div>
-        <div class="flex flex-wrap gap-3">
-          <a href="mailto:querkro@gmail.com" class="swiss-btn swiss-btn--primary">
-            Enviar correo
-          </a>
-          <a href="https://github.com/davidq2210" target="_blank" rel="noopener noreferrer" class="swiss-btn swiss-btn--quiet">
-            GitHub (@davidq2210)
-          </a>
+        <h3 class="text-lg font-bold text-white group-hover:text-emerald-300 transition mb-2.5">
+          Administración de Servidores Linux y Virtualización
+        </h3>
+        <p class="text-slate-400 text-sm leading-relaxed mb-4">
+          Instalación, hardening y mantenimiento de servidores bajo distribuciones Linux (Ubuntu Server, Debian). Implementación de entornos virtualizados con Proxmox VE, KVM y VMware, orquestación de contenedores Docker, gestión de almacenamiento masivo y políticas de backup automatizado para alta disponibilidad.
+        </p>
+        <div class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-800/60">
+          <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">Ubuntu Server</span>
+          <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">Debian</span>
+          <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">Proxmox VE</span>
+          <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">Docker</span>
+          <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">Bash Scripting</span>
         </div>
       </div>
 
-      <div class="mt-10 pt-6 border-t border-rule flex flex-col sm:flex-row justify-between gap-2 text-xs text-muted">
-        <span>© 2026 David Quereguan, Los Teques, Venezuela.</span>
-        <span>Cloudflare Pages, Vercel</span>
+      <!-- (b) Redes, Fibra Óptica y Cableado Estructurado -->
+      <div class="p-6 rounded-xl bg-slate-900/60 border border-slate-800 hover:border-sky-500/40 transition group">
+        <div class="flex items-center justify-between gap-4 mb-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/></svg>
+            </div>
+            <div class="text-sky-400 font-mono text-xs tracking-wider">02 / TELECOMUNICACIONES & REDES</div>
+          </div>
+          <span class="text-xs font-mono text-slate-500">Conectividad</span>
+        </div>
+        <h3 class="text-lg font-bold text-white group-hover:text-sky-300 transition mb-2.5">
+          Redes, Fibra Óptica y Cableado Estructurado
+        </h3>
+        <p class="text-slate-400 text-sm leading-relaxed mb-4">
+          Diseño, canalización, conectorización y certificación de cableado estructurado Cat6/6A y tendidos de fibra óptica monomodo y multimodo. Configuración de switching y routing gestionado, segmentación mediante VLANs, enlaces inalámbricos punto a punto (MikroTik/Ubiquiti) y VPNs punto a sitio seguras.
+        </p>
+        <div class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-800/60">
+          <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">Fibra Óptica</span>
+          <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">Cableado Cat6/6A</span>
+          <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">VLANs & Routing</span>
+          <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">MikroTik</span>
+          <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">Ubiquiti</span>
+        </div>
       </div>
+
+      <!-- Tarjeta 03: Soporte Técnico, Hardware & Redes -->
+      <div class="p-6 rounded-xl bg-slate-900/60 border border-slate-800 hover:border-amber-500/40 transition group">
+        <div class="flex items-center justify-between gap-4 mb-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            </div>
+            <div class="text-amber-400 font-mono text-xs tracking-wider">03 / SOPORTE TÉCNICO, HARDWARE & REDES</div>
+          </div>
+          <span class="text-xs font-mono text-slate-500">Hardware & OS</span>
+        </div>
+        <h3 class="text-lg font-bold text-white group-hover:text-amber-300 transition mb-2.5">
+          Servicio Técnico Integral & Sistemas
+        </h3>
+        <p class="text-slate-400 text-sm leading-relaxed mb-4">
+          Servicio técnico de computadoras, diagnóstico de hardware, cambio de piezas y reparación; instalación y mantenimiento de software bajo Windows (10 y 11) y Linux (Ubuntu y Mint), paquetes de ofimática, antivirus, máquinas virtuales, redes, internet y configuración de routers y switches.
+        </p>
+        <div class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-800/60">
+          <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">Diagnóstico & Reparación</span>
+          <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">Windows 10 & 11</span>
+          <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">Linux Ubuntu & Mint</span>
+          <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">Routers & Switches</span>
+          <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">Máquinas Virtuales</span>
+        </div>
+      </div>
+
+      <!-- Tarjeta 04: Seguridad Electrónica (Venezuela & Argentina) -->
+      <div class="p-6 rounded-xl bg-slate-900/60 border border-slate-800 hover:border-purple-500/40 transition group">
+        <div class="flex items-center justify-between gap-4 mb-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            </div>
+            <div class="text-purple-400 font-mono text-xs tracking-wider">04 / SEGURIDAD ELECTRÓNICA (VENEZUELA & ARGENTINA)</div>
+          </div>
+          <span class="text-xs font-mono text-slate-500">VE & AR</span>
+        </div>
+        <h3 class="text-lg font-bold text-white group-hover:text-purple-300 transition mb-2.5">
+          CCTV, Alarmas & Control de Acceso
+        </h3>
+        <p class="text-slate-400 text-sm leading-relaxed mb-4">
+          Instalación y configuración de cámaras de seguridad, alarmas y controles de acceso en marcas como Dahua y Hikvision, con experiencia comprobada en proyectos ejecutados en Venezuela y Argentina.
+        </p>
+        <div class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-800/60">
+          <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">CCTV Dahua & Hikvision</span>
+          <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">Sistemas de Alarmas</span>
+          <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">Control de Acceso</span>
+          <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">Monitoreo IP</span>
+          <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">Proyectos VE & AR</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stack & Capacidades -->
+  <section id="stack" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-slate-800/80">
+    <h2 class="text-2xl font-bold text-white mb-8">Arquitectura & Herramientas</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="p-5 rounded-xl bg-slate-900/60 border border-slate-800">
+        <div class="text-emerald-400 font-mono text-xs mb-2">01 / WEB & BACKEND</div>
+        <h3 class="text-white font-semibold mb-2">Full-Stack Moderno</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">FastAPI, Python, React, TypeScript, Tailwind CSS, Astro, PostgreSQL (Supabase) y APIs REST.</p>
+      </div>
+      <div class="p-5 rounded-xl bg-slate-900/60 border border-slate-800">
+        <div class="text-sky-400 font-mono text-xs mb-2">02 / MÓVIL NATIVO</div>
+        <h3 class="text-white font-semibold mb-2">Desarrollo Android</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Kotlin, Jetpack Compose, Material Design 3, Room Database, arquitectura MVVM y procesamiento offline.</p>
+      </div>
+      <div class="p-5 rounded-xl bg-slate-900/60 border border-slate-800">
+        <div class="text-amber-400 font-mono text-xs mb-2">03 / DATA & MERCADOS</div>
+        <h3 class="text-white font-semibold mb-2">Sistemas Cuantitativos</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Pipelines de backtesting, telemetría de opciones (Gamma Exposure), perfiles de volumen y delta de mercado.</p>
+      </div>
+      <div class="p-5 rounded-xl bg-slate-900/60 border border-slate-800">
+        <div class="text-purple-400 font-mono text-xs mb-2">04 / SISTEMAS & DEVOPS</div>
+        <h3 class="text-white font-semibold mb-2">Infraestructura Linux</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Administración Ubuntu Server, Docker, redes, despliegues CI/CD en Vercel, Render y automatización industrial.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto / Footer -->
+  <footer id="contacto" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-t border-slate-800/80">
+    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div>
+        <h2 class="text-xl font-bold text-white mb-1">¿Tienes un proyecto o consulta técnica?</h2>
+        <p class="text-slate-400 text-sm">Disponible para desarrollo de software a medida, consultoría de infraestructura y colaboración técnica.</p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href="mailto:querkro@gmail.com" class="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm transition">
+          Enviar Correo
+        </a>
+        <a href="https://github.com/davidq2210" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 text-sm font-medium transition">
+          GitHub (@davidq2210)
+        </a>
+      </div>
+    </div>
+    <div class="mt-10 pt-6 border-t border-slate-900 text-xs text-slate-500 flex flex-col sm:flex-row justify-between gap-2">
+      <span>© 2026 David Quereguan — Los Teques, Venezuela.</span>
+      <span class="font-mono">Desplegado en Vercel</span>
     </div>
   </footer>
 
   <!-- MODAL VISOR INTERACTIVO MULTIMEDIA -->
-  <div id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"
-       class="fixed inset-0 z-[400] hidden items-center justify-center p-3 sm:p-6 bg-ground/95">
-    <div class="relative w-full max-w-4xl bg-panel border border-rule-strong rounded-[2px] overflow-hidden flex flex-col max-h-[92dvh]">
-
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm">
+    <div class="relative w-full max-w-4xl rounded-2xl bg-slate-900 border border-slate-700/80 shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+      
       <!-- Header del Modal -->
-      <div class="px-5 sm:px-6 py-4 bg-panel border-b border-rule flex items-center justify-between gap-4">
-        <div class="min-w-0 flex items-baseline gap-3">
-          <span id="modal-index" class="font-mono text-sm font-medium tabular-nums text-accent-bright shrink-0"></span>
-          <div class="min-w-0">
-            <h3 id="modal-title" class="text-lg sm:text-xl font-bold text-ink truncate"></h3>
-            <p id="modal-category" class="text-xs text-muted mt-0.5"></p>
-          </div>
+      <div class="px-6 py-4 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <span id="modal-category" class="font-mono text-xs text-emerald-400 uppercase tracking-wider"></span>
+          <h3 id="modal-title" class="text-xl font-bold text-white"></h3>
         </div>
-        <button type="button" id="close-modal" class="swiss-btn swiss-btn--quiet !min-h-[38px] !px-3" aria-label="Cerrar visor">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-          <span class="hidden sm:inline text-xs">Cerrar</span>
+        <button id="close-modal" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition" aria-label="Cerrar">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
 
       <!-- Pestañas del Visor Interactivo -->
-      <div class="px-5 sm:px-6 py-2.5 bg-ground border-b border-rule flex items-center gap-2 overflow-x-auto" role="tablist" aria-label="Vistas del proyecto">
-        <button type="button" role="tab" aria-selected="true" data-tab="preview" class="modal-tab is-active">
-          Vista previa / Demo
+      <div class="px-6 py-2.5 bg-slate-950/60 border-b border-slate-800 flex items-center gap-2 overflow-x-auto">
+        <button data-tab="preview" class="modal-tab active px-3 py-1.5 rounded-md text-xs font-medium bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+          Vista Previa / Demo
         </button>
-        <button type="button" role="tab" aria-selected="false" data-tab="gallery" class="modal-tab">
-          Capturas y flujo
+        <button data-tab="gallery" class="modal-tab px-3 py-1.5 rounded-md text-xs font-medium text-slate-400 hover:text-white">
+          Capturas & Flujo
         </button>
-        <button type="button" role="tab" aria-selected="false" data-tab="architecture" class="modal-tab">
-          Arquitectura técnica
+        <button data-tab="architecture" class="modal-tab px-3 py-1.5 rounded-md text-xs font-medium text-slate-400 hover:text-white">
+          Arquitectura Técnica
         </button>
       </div>
 
       <!-- Cuerpo Scrolleable del Modal -->
-      <div class="p-5 sm:p-6 overflow-y-auto space-y-6">
-
-        <!-- Contenedor Visual Dinámico (Video 16:9 / 9:16, Capturas o Arquitectura) -->
-        <div id="modal-media-stage" class="w-full bg-ground border border-rule rounded-[2px] overflow-hidden min-h-[280px] sm:min-h-[360px] flex items-center justify-center relative">
+      <div class="p-6 overflow-y-auto space-y-6">
+        
+        <!-- Contenedor Visual Dinámico (Video / Capturas / Diagrama) -->
+        <div id="modal-media-stage" class="w-full rounded-xl bg-slate-950 border border-slate-800 overflow-hidden min-h-[260px] sm:min-h-[340px] flex items-center justify-center relative">
           <!-- Se rellena por JavaScript -->
         </div>
 
         <!-- Descripción y Detalles -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div class="md:col-span-2 space-y-3 min-w-0">
-            <h4 class="text-sm font-bold text-ink">Descripción del sistema</h4>
-            <p id="modal-description" class="text-ink-2 text-sm leading-relaxed"></p>
-            <div id="modal-note" class="hidden p-3 bg-amber-soft border border-amber-data/40 text-amber-data text-xs rounded-[2px]"></div>
+          <div class="md:col-span-2 space-y-3">
+            <h4 class="text-sm font-semibold text-white uppercase tracking-wider">Descripción del Sistema</h4>
+            <p id="modal-description" class="text-slate-300 text-sm leading-relaxed"></p>
+            <div id="modal-note" class="hidden p-3 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs"></div>
           </div>
-
-          <div class="space-y-4 min-w-0">
+          
+          <div class="space-y-4">
             <div>
-              <h4 class="text-sm font-bold text-ink mb-2">Stack tecnológico</h4>
+              <h4 class="text-xs font-mono text-slate-400 uppercase mb-2">Stack Tecnológico</h4>
               <div id="modal-tags" class="flex flex-wrap gap-1.5"></div>
             </div>
-
+            
             <div id="modal-actions" class="pt-2 flex flex-col gap-2.5">
-              <!-- Botones de acción -->
+              <!-- Botones de acción (Demo en vivo / Descargar APK / GitHub) -->
             </div>
           </div>
         </div>
@@ -861,38 +520,31 @@
       }
     ];
 
-    function padIndex(idx) {
-      return String(idx + 1).padStart(2, '0');
-    }
-
-    // Mockups técnicos de respaldo (estética Dark Swiss Grid, una sola capa de contención)
+    // Representaciones visuales interactivas integradas (se muestran mientras cargas tus MP4/WebP reales)
     function renderVisualMockup(type, isThumbnail = false) {
-      const pad = isThumbnail ? 'p-4' : 'p-6 sm:p-8';
+      const pad = isThumbnail ? 'p-3' : 'p-6';
       const helper = (file, isVideo = false) => isThumbnail ? '' : `
-        <div class="mt-4 text-xs text-muted font-mono">
-          Archivo esperado en <span class="text-ink">${file}</span> (${isVideo ? 'video MP4' : 'captura WebP'})
+        <div class="mt-4 text-xs text-slate-400 font-mono">
+          Sube tu ${isVideo ? 'video' : 'captura'} a <span class="text-slate-200">${file}</span>
         </div>`;
 
       if (type === 'scoreboard') {
         return `
-          <div class="w-full h-full ${pad} flex flex-col items-center justify-center swiss-stage-bg">
-            <div class="w-full max-w-md bg-panel border border-rule p-3.5">
-              <div class="flex items-center justify-between text-[11px] font-mono text-accent-bright pb-2 border-b border-rule mb-2.5">
-                <span>SET 3 EN CURSO</span>
-                <span>ACTA FIVB</span>
+          <div class="w-full ${pad} flex flex-col items-center justify-center bg-gradient-to-br from-slate-900 to-slate-950">
+            <div class="text-xs font-mono text-emerald-400 mb-2 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> EN VIVO — SET 3 • ACTA FIVB LISTA
+            </div>
+            <div class="w-full max-w-md grid grid-cols-3 items-center bg-slate-900/90 border border-slate-700 rounded-xl p-3 text-center shadow-lg">
+              <div>
+                <div class="text-[11px] text-slate-400 font-mono">LOCAL</div>
+                <div class="text-white font-bold text-xs sm:text-sm mt-0.5">MIRANDA VC</div>
+                <div class="text-2xl sm:text-3xl font-mono font-bold text-emerald-400 mt-1">24</div>
               </div>
-              <div class="grid grid-cols-3 items-center text-center gap-2">
-                <div>
-                  <div class="text-[11px] text-muted font-mono">Local</div>
-                  <div class="text-ink font-display font-bold text-xs sm:text-sm mt-0.5">Miranda VC</div>
-                  <div class="text-2xl sm:text-3xl font-mono font-medium tabular-nums text-accent-bright mt-1">24</div>
-                </div>
-                <div class="text-[11px] font-mono text-muted">Sets<br><span class="text-ink tabular-nums">2 : 0</span></div>
-                <div>
-                  <div class="text-[11px] text-muted font-mono">Visitante</div>
-                  <div class="text-ink font-display font-bold text-xs sm:text-sm mt-0.5">Caracas Club</div>
-                  <div class="text-2xl sm:text-3xl font-mono font-medium tabular-nums text-sky-data mt-1">22</div>
-                </div>
+              <div class="text-[11px] font-mono text-slate-500">VS<br><span class="text-slate-300">Sets: 2 - 0</span></div>
+              <div>
+                <div class="text-[11px] text-slate-400 font-mono">VISITANTE</div>
+                <div class="text-white font-bold text-xs sm:text-sm mt-0.5">CARACAS CLUB</div>
+                <div class="text-2xl sm:text-3xl font-mono font-bold text-sky-400 mt-1">22</div>
               </div>
             </div>
             ${helper('/media/voleibol-demo.mp4', true)}
@@ -900,20 +552,18 @@
       }
       if (type === 'android-pdf') {
         return `
-          <div class="w-full h-full ${pad} flex flex-col items-center justify-center swiss-stage-bg">
-            <div class="w-64 bg-panel border border-rule p-3.5 space-y-2.5">
-              <div class="flex justify-between items-center text-[11px] font-mono text-sky-data border-b border-rule pb-2">
-                <span>PDFBok v1.2</span>
-                <span>OCR Offline</span>
+          <div class="w-full ${pad} flex flex-col items-center justify-center bg-gradient-to-br from-slate-900 to-slate-950">
+            <div class="w-64 rounded-2xl border-2 border-slate-700 bg-slate-900 p-3 shadow-xl space-y-2">
+              <div class="flex justify-between items-center text-xs font-mono text-sky-400">
+                <span>PDFBok v1.2</span><span>OFFLINE OCR</span>
               </div>
-              <div class="text-xs text-ink">
-                Contrato_Servicios.pdf
-                <span class="text-muted block font-mono text-[11px] mt-0.5">14 páginas listas</span>
+              <div class="p-2 rounded-lg bg-slate-800/80 border border-slate-700 text-xs text-slate-200">
+                📄 Contrato_Servicios.pdf <span class="text-slate-400 block text-[10px]">14 páginas • Listo</span>
               </div>
-              <div class="grid grid-cols-3 gap-1.5 text-center text-[11px] font-mono pt-1">
-                <div class="py-1 bg-accent-soft text-accent-bright border border-accent/40">.md</div>
-                <div class="py-1 bg-sky-soft text-sky-data border border-sky-data/40">.docx</div>
-                <div class="py-1 bg-amber-soft text-amber-data border border-amber-data/40">.xlsx</div>
+              <div class="grid grid-cols-3 gap-1.5 text-center text-[11px] font-mono">
+                <div class="p-1 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">.MD</div>
+                <div class="p-1 rounded bg-sky-500/20 text-sky-300 border border-sky-500/30">.DOCX</div>
+                <div class="p-1 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">.XLSX</div>
               </div>
             </div>
             ${helper('/media/pdfbok-1.webp')}
@@ -921,13 +571,13 @@
       }
       if (type === 'android-finance') {
         return `
-          <div class="w-full h-full ${pad} flex flex-col items-center justify-center swiss-stage-bg">
-            <div class="w-64 bg-panel border border-rule p-3.5 space-y-2">
-              <div class="text-[11px] font-mono text-accent-bright">Balance consolidado</div>
-              <div class="text-xl sm:text-2xl font-medium text-ink font-mono tabular-nums">$ 1,480.50</div>
-              <div class="divide-y divide-rule border-t border-rule pt-1 text-xs">
-                <div class="flex justify-between py-1.5"><span class="text-ink-2">Banesco (Bs)</span><span class="font-mono tabular-nums text-ink">Bs. 18,450</span></div>
-                <div class="flex justify-between py-1.5"><span class="text-ink-2">Binance USDT</span><span class="font-mono tabular-nums text-accent-bright">$ 820.00</span></div>
+          <div class="w-full ${pad} flex flex-col items-center justify-center bg-gradient-to-br from-slate-900 to-slate-950">
+            <div class="w-64 rounded-2xl border-2 border-slate-700 bg-slate-900 p-3 shadow-xl space-y-2">
+              <div class="text-[11px] font-mono text-emerald-400">BALANCE CONSOLIDADO</div>
+              <div class="text-xl sm:text-2xl font-bold text-white font-mono">$ 1,480.50</div>
+              <div class="space-y-1 pt-0.5 text-xs">
+                <div class="flex justify-between p-1.5 rounded bg-slate-800/70"><span>Banesco (Bs)</span><span class="font-mono text-slate-300">Bs. 18,450</span></div>
+                <div class="flex justify-between p-1.5 rounded bg-slate-800/70"><span>Binance USDT</span><span class="font-mono text-emerald-400">$ 820.00</span></div>
               </div>
             </div>
             ${helper('/media/finanzas-1.webp')}
@@ -935,19 +585,19 @@
       }
       if (type === 'quant-chart') {
         return `
-          <div class="w-full h-full ${pad} flex flex-col items-center justify-center swiss-stage-bg">
-            <div class="w-full max-w-md bg-panel border border-rule p-3.5 space-y-2.5">
-              <div class="flex justify-between text-[11px] font-mono border-b border-rule pb-2">
-                <span class="text-amber-data">GEX Radar · SPX / XAUUSD</span>
-                <span class="text-accent-bright">+Gamma</span>
+          <div class="w-full ${pad} flex flex-col items-center justify-center bg-gradient-to-br from-slate-900 to-slate-950">
+            <div class="w-full max-w-md bg-slate-900 border border-slate-700 rounded-xl p-3 space-y-2">
+              <div class="flex justify-between text-xs font-mono">
+                <span class="text-amber-400">GEX RADAR • SPX / XAUUSD</span>
+                <span class="text-emerald-400">+GAMMA REGIME</span>
               </div>
-              <div class="flex items-end gap-2 h-20 pt-2 px-1">
-                <div class="flex-1 bg-rose-soft border-t-2 border-rose-data h-9"></div>
-                <div class="flex-1 bg-rose-soft border-t-2 border-rose-data h-5"></div>
-                <div class="flex-1 bg-accent-soft border-t-2 border-accent h-14"></div>
-                <div class="flex-1 bg-accent-soft border-t-2 border-accent-bright h-20"></div>
-                <div class="flex-1 bg-sky-soft border-t-2 border-sky-data h-16"></div>
-                <div class="flex-1 bg-accent-soft border-t-2 border-accent h-11"></div>
+              <div class="flex items-end gap-2 h-20 pt-2 px-2">
+                <div class="flex-1 bg-rose-500/40 border-t-2 border-rose-400 h-9 rounded-t"></div>
+                <div class="flex-1 bg-rose-500/40 border-t-2 border-rose-400 h-5 rounded-t"></div>
+                <div class="flex-1 bg-emerald-500/40 border-t-2 border-emerald-400 h-13 rounded-t"></div>
+                <div class="flex-1 bg-emerald-500/50 border-t-2 border-emerald-400 h-18 rounded-t"></div>
+                <div class="flex-1 bg-sky-500/50 border-t-2 border-sky-400 h-14 rounded-t"></div>
+                <div class="flex-1 bg-emerald-500/40 border-t-2 border-emerald-400 h-10 rounded-t"></div>
               </div>
             </div>
             ${helper('/media/quant-1.webp')}
@@ -955,32 +605,42 @@
       }
       if (type === 'webdeportes') {
         return `
-          <div class="w-full h-full ${pad} flex flex-col items-center justify-center swiss-stage-bg">
-            <div class="w-full max-w-md bg-panel border border-rule p-3.5 space-y-2.5 text-xs font-mono">
-              <div class="flex justify-between items-center border-b border-rule pb-2">
-                <span class="text-accent-bright">WebDeportes Live</span>
-                <span class="text-[11px] px-2 py-0.5 bg-accent-soft text-accent-bright border border-accent/40 tabular-nums">Consenso 84%</span>
+          <div class="w-full ${pad} flex flex-col items-center justify-center bg-gradient-to-br from-slate-900 to-slate-950">
+            <div class="w-full max-w-md bg-slate-900 border border-slate-700 rounded-xl p-3 space-y-2.5 text-xs font-mono shadow-lg">
+              <div class="flex justify-between items-center">
+                <span class="text-emerald-400 flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> WEBDEPORTES • LIVE
+                </span>
+                <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">CONSENSO 84%</span>
               </div>
-              <div class="space-y-2">
+              <div class="p-2 rounded-lg bg-slate-800/80 border border-slate-700/80 space-y-1.5">
                 <div class="flex justify-between items-center text-[11px]">
-                  <span class="text-ink font-sans font-medium">Real Madrid vs Girona</span>
-                  <span class="text-amber-data tabular-nums">Max 86%</span>
+                  <span class="text-white font-semibold">Real Madrid vs Girona</span>
+                  <span class="text-[10px] text-amber-300">MAX 86%</span>
                 </div>
-                <div class="space-y-1.5 text-[11px]">
+                <div class="space-y-1 text-[10px]">
                   <div class="flex items-center gap-2">
-                    <span class="w-10 text-sky-data">Viti</span>
-                    <div class="flex-1 h-1.5 bg-ground overflow-hidden">
-                      <div class="h-full bg-sky-data" style="width: 82%"></div>
+                    <span class="w-9 text-sky-400">VITI</span>
+                    <div class="flex-1 h-1.5 rounded-full bg-slate-950 overflow-hidden">
+                      <div class="h-full bg-sky-400 rounded-full" style="width: 82%"></div>
                     </div>
-                    <span class="w-8 text-right text-ink-2 tabular-nums">82%</span>
+                    <span class="w-8 text-right text-slate-300">82%</span>
                   </div>
                   <div class="flex items-center gap-2">
-                    <span class="w-10 text-accent-bright">Fore</span>
-                    <div class="flex-1 h-1.5 bg-ground overflow-hidden">
-                      <div class="h-full bg-accent-bright" style="width: 86%"></div>
+                    <span class="w-9 text-emerald-400">FORE</span>
+                    <div class="flex-1 h-1.5 rounded-full bg-slate-950 overflow-hidden">
+                      <div class="h-full bg-emerald-400 rounded-full" style="width: 86%"></div>
                     </div>
-                    <span class="w-8 text-right text-ink-2 tabular-nums">86%</span>
+                    <span class="w-8 text-right text-slate-300">86%</span>
                   </div>
+                </div>
+              </div>
+              <div class="flex justify-between items-center px-2 py-1.5 rounded bg-slate-800/50 border border-slate-800 text-[10px]">
+                <span class="text-slate-300">Lakers vs Celtics</span>
+                <div class="flex items-center gap-2">
+                  <span class="text-sky-400">VITI 74%</span>
+                  <span class="text-emerald-400">FORE 78%</span>
+                  <span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">CONSENSO</span>
                 </div>
               </div>
             </div>
@@ -989,96 +649,79 @@
       }
       if (type === 'drivetech') {
         return `
-          <div class="w-full h-full ${pad} flex flex-col items-center justify-center swiss-stage-bg">
-            <div class="w-full max-w-md bg-panel border border-rule p-3.5 space-y-2.5 text-xs">
-              <div class="flex justify-between items-center border-b border-rule pb-2 font-mono">
-                <span class="text-sky-data">DriveTech</span>
-                <span class="text-[11px] px-2 py-0.5 bg-accent-soft text-accent-bright border border-accent/40">Catálogo SSG</span>
+          <div class="w-full ${pad} flex flex-col items-center justify-center bg-gradient-to-br from-slate-900 to-slate-950">
+            <div class="w-full max-w-md bg-slate-900 border border-slate-700 rounded-xl p-3.5 space-y-2 text-xs font-mono">
+              <div class="flex justify-between items-center text-sky-400">
+                <span>DRIVETECH • CATÁLOGO</span>
+                <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">PORTAL COMERCIAL</span>
               </div>
-              <div class="space-y-1">
-                <div class="text-ink font-display font-bold text-sm">Catálogo Web y Soluciones</div>
-                <div class="text-xs text-muted">Servicios técnicos, repuestos y contacto comercial</div>
+              <div class="p-2.5 rounded bg-slate-800/80 border border-slate-700 text-slate-300 space-y-1">
+                <div class="text-white font-semibold text-xs flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Catálogo Web & Soluciones
+                </div>
+                <div class="text-[11px] text-slate-400">Servicios Técnicos • Repuestos • Contacto Directo</div>
               </div>
             </div>
             ${helper('/media/drivetech-1.webp')}
           </div>`;
       }
       return `
-        <div class="w-full h-full ${pad} flex flex-col items-center justify-center swiss-stage-bg">
-          <div class="w-full max-w-md bg-panel border border-rule p-3.5 space-y-2.5 text-xs font-mono">
-            <div class="text-ink border-b border-rule pb-2">Uniportal · Reserva de Aulas</div>
-            <div class="grid grid-cols-2 gap-2 pt-0.5">
-              <div class="p-2 bg-accent-soft border border-accent/40 text-accent-bright">Aula 104 · Libre</div>
-              <div class="p-2 bg-ground border border-rule text-muted">Lab. Redes · Uso</div>
+        <div class="w-full ${pad} flex flex-col items-center justify-center bg-gradient-to-br from-slate-900 to-slate-950">
+          <div class="w-full max-w-md bg-slate-900 border border-slate-700 rounded-xl p-3 space-y-2 text-xs font-mono">
+            <div class="text-purple-400">UNIPORTAL • RESERVA DE AULAS</div>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <div class="p-2 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300">Aula 104 • Disponible</div>
+              <div class="p-2 rounded bg-slate-800 border border-slate-700 text-slate-400">Lab. Redes • Ocupada</div>
             </div>
           </div>
           ${helper('/media/uniportal-1.webp')}
         </div>`;
     }
 
-    // Renderizar tarjetas del catálogo con numeración técnica 01 a 07
+    // Renderizar tarjetas principales
     const grid = document.getElementById('projects-grid');
-
     function renderCards(filter = 'all') {
-      const filtered = projects
-        .map((project, globalIdx) => ({ project, num: padIndex(globalIdx) }))
-        .filter(({ project }) => filter === 'all' || project.category === filter);
-
-      grid.innerHTML = filtered.map(({ project, num }, idx) => {
-        // Balance geométrico Swiss 3-col cuando se muestran los 7 proyectos: 01 (2 cols) + 02 (1 col), 03+04+05, 06 (1 col) + 07 (2 cols)
-        const spanClass = filter === 'all' && (idx === 0 || idx === 6)
-          ? 'lg:col-span-2'
-          : (filter === 'quant' ? 'md:col-span-2 lg:col-span-2' : '');
-
-        return `
-          <article onclick="openProjectModal('${project.id}')"
-                   onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectModal('${project.id}');}"
-                   tabindex="0"
-                   role="button"
-                   aria-label="Abrir visor de ${project.title}"
-                   class="project-card ${spanClass} flex flex-col justify-between overflow-hidden">
-            <div>
-              <!-- Miniatura superior -->
-              <div class="h-52 bg-ground border-b border-rule overflow-hidden relative flex items-center justify-center">
-                ${renderVisualMockup(project.mockupType, true)}
-                <div class="project-card__overlay absolute inset-0 flex items-center justify-center">
-                  <span class="px-4 py-2 bg-accent text-accent-ink font-medium text-xs rounded-[2px] inline-flex items-center gap-2">
-                    <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z"/></svg>
-                    Abrir visor interactivo
-                  </span>
-                </div>
-              </div>
-
-              <!-- Cuerpo con columna fija de numeración técnica -->
-              <div class="p-5 sm:p-6 grid grid-cols-[2.25rem_minmax(0,1fr)] gap-3 items-baseline">
-                <span class="font-mono text-sm font-medium tabular-nums text-accent-bright">${num}</span>
-                <div class="min-w-0">
-                  <h3 class="text-xl font-bold text-ink leading-snug mb-2">${project.title}</h3>
-                  <p class="text-ink-2 text-sm leading-relaxed line-clamp-3">${project.summary}</p>
-                </div>
+      const filtered = filter === 'all' ? projects : projects.filter(p => p.category === filter);
+      grid.innerHTML = filtered.map(project => `
+        <article onclick="openProjectModal('${project.id}')"
+                 class="group cursor-pointer rounded-xl bg-slate-900/70 hover:bg-slate-900 border border-slate-800 hover:border-emerald-500/40 transition-all duration-200 flex flex-col justify-between overflow-hidden shadow-lg">
+          <div>
+            <!-- Miniatura interactiva superior -->
+            <div class="h-52 bg-slate-950 border-b border-slate-800/80 overflow-hidden relative flex items-center justify-center">
+              ${renderVisualMockup(project.mockupType, true)}
+              <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center backdrop-blur-[1px]">
+                <span class="px-3.5 py-1.5 rounded-full bg-emerald-500 text-slate-950 font-semibold text-xs shadow-lg flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z"/></svg>
+                  Abrir Visor Interactivo
+                </span>
               </div>
             </div>
 
-            <div class="px-5 sm:px-6 pb-5 pt-3 border-t border-rule flex flex-wrap items-center justify-between gap-3">
-              <div class="flex flex-wrap gap-1.5">
-                ${project.tags.slice(0, 4).map(t => `<span class="px-2 py-0.5 bg-ground border border-rule text-ink-2 text-xs rounded-[2px]">${t}</span>`).join('')}
+            <div class="p-5">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="font-mono text-[11px] text-emerald-400 uppercase tracking-wider">${project.categoryLabel}</span>
               </div>
-              <span class="text-xs text-muted whitespace-nowrap">${project.categoryLabel}</span>
+              <h3 class="text-lg font-bold text-white group-hover:text-emerald-300 transition mb-2">${project.title}</h3>
+              <p class="text-slate-400 text-sm leading-relaxed line-clamp-3">${project.summary}</p>
             </div>
-          </article>
-        `;
-      }).join('');
+          </div>
+
+          <div class="px-5 pb-5 pt-2 flex flex-wrap gap-1.5">
+            ${project.tags.slice(0, 4).map(t => `<span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-300 font-mono text-[11px]">${t}</span>`).join('')}
+          </div>
+        </article>
+      `).join('');
     }
 
     // Lógica de filtros
     document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.filter-btn').forEach(b => {
-          b.classList.remove('is-active');
-          b.setAttribute('aria-pressed', 'false');
+          b.classList.remove('active', 'bg-emerald-500/15', 'text-emerald-400', 'border-emerald-500/30');
+          b.classList.add('bg-slate-900', 'text-slate-400', 'border-slate-800');
         });
-        btn.classList.add('is-active');
-        btn.setAttribute('aria-pressed', 'true');
+        btn.classList.add('active', 'bg-emerald-500/15', 'text-emerald-400', 'border-emerald-500/30');
+        btn.classList.remove('bg-slate-900', 'text-slate-400', 'border-slate-800');
         renderCards(btn.dataset.filter);
       });
     });
@@ -1087,17 +730,11 @@
     const modal = document.getElementById('project-modal');
     const mediaStage = document.getElementById('modal-media-stage');
     let currentProject = null;
-    let currentIndexLabel = '01';
-    let lastFocusedEl = null;
 
-    function openProjectModal(projectId, indexLabel) {
-      const idx = projects.findIndex(p => p.id === projectId);
-      if (idx < 0) return;
-      currentProject = projects[idx];
-      currentIndexLabel = indexLabel || padIndex(idx);
-      lastFocusedEl = document.activeElement;
+    function openProjectModal(projectId) {
+      currentProject = projects.find(p => p.id === projectId);
+      if (!currentProject) return;
 
-      document.getElementById('modal-index').textContent = currentIndexLabel;
       document.getElementById('modal-category').textContent = currentProject.categoryLabel;
       document.getElementById('modal-title').textContent = currentProject.title;
       document.getElementById('modal-description').textContent = currentProject.description;
@@ -1111,13 +748,17 @@
       }
 
       document.getElementById('modal-tags').innerHTML = currentProject.tags
-        .map(t => `<span class="px-2.5 py-1 bg-ground text-ink-2 text-xs border border-rule rounded-[2px]">${t}</span>`)
+        .map(t => `<span class="px-2.5 py-1 rounded bg-slate-800 text-slate-200 font-mono text-xs border border-slate-700">${t}</span>`)
         .join('');
 
       document.getElementById('modal-actions').innerHTML = currentProject.links
         .map(link => `
           <a href="${link.url}" target="_blank" rel="noopener noreferrer"
-             class="swiss-btn w-full ${link.primary ? 'swiss-btn--primary' : 'swiss-btn--quiet'}">
+             class="w-full px-4 py-2.5 rounded-lg text-xs font-semibold text-center transition flex items-center justify-center gap-2 ${
+               link.primary 
+                 ? 'bg-emerald-500 hover:bg-emerald-400 text-slate-950' 
+                 : 'bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700'
+             }">
             ${link.label}
           </a>
         `).join('');
@@ -1126,82 +767,52 @@
       modal.classList.remove('hidden');
       modal.classList.add('flex');
       document.body.style.overflow = 'hidden';
-      document.getElementById('close-modal').focus();
-    }
-
-    function applyVideoOrientation(videoEl) {
-      if (!videoEl) return;
-      const isPortrait = videoEl.videoHeight > videoEl.videoWidth || (currentProject && currentProject.category === 'android' && videoEl.videoWidth === 0);
-      if (isPortrait) {
-        videoEl.className = 'h-[440px] sm:h-[520px] w-auto max-w-full object-contain mx-auto border border-rule bg-ground';
-      } else {
-        videoEl.className = 'w-full max-h-[460px] object-contain mx-auto bg-ground';
-      }
-      const metaEl = document.getElementById('video-meta-bar');
-      if (metaEl && videoEl.videoWidth > 0) {
-        const aspectText = isPortrait ? 'Vertical Android (9:16)' : 'Panorámico (16:9)';
-        metaEl.textContent = `${videoEl.videoWidth}x${videoEl.videoHeight} · ${aspectText}`;
-      }
     }
 
     function setModalTab(tabName) {
       document.querySelectorAll('.modal-tab').forEach(t => {
         const isActive = t.dataset.tab === tabName;
-        t.classList.toggle('is-active', isActive);
-        t.setAttribute('aria-selected', String(isActive));
+        t.classList.toggle('bg-emerald-500/15', isActive);
+        t.classList.toggle('text-emerald-400', isActive);
+        t.classList.toggle('border', isActive);
+        t.classList.toggle('border-emerald-500/30', isActive);
+        t.classList.toggle('text-slate-400', !isActive);
       });
 
       if (!currentProject) return;
 
       if (tabName === 'preview') {
-        const isPortraitHint = currentProject.category === 'android';
-        const initialVideoClass = isPortraitHint
-          ? 'h-[440px] sm:h-[520px] w-auto max-w-full object-contain mx-auto border border-rule bg-ground'
-          : 'w-full max-h-[460px] object-contain mx-auto bg-ground';
-
+        // Intenta cargar el video MP4 real; si aún no existe el archivo, muestra el mockup interactivo
         mediaStage.innerHTML = `
-          <div class="w-full p-3 sm:p-5 flex flex-col items-center justify-center bg-ground">
-            <video id="modal-demo-video"
-                   class="${initialVideoClass}"
-                   autoplay loop muted playsinline controls
-                   onloadedmetadata="applyVideoOrientation(this)"
-                   onerror="this.parentElement.style.display='none'; document.getElementById('fallback-mockup').style.display='flex';">
-              <source src="${currentProject.videoSrc}" type="video/mp4">
-            </video>
-            <div id="video-meta-bar" class="mt-2.5 font-mono text-[11px] tabular-nums text-muted">
-              ${currentProject.videoSrc}
-            </div>
-          </div>
+          <video class="w-full max-h-[380px] object-contain" autoplay loop muted playsinline
+                 onerror="this.style.display='none'; document.getElementById('fallback-mockup').style.display='flex';">
+            <source src="${currentProject.videoSrc}" type="video/mp4">
+          </video>
           <div id="fallback-mockup" style="display:none;" class="w-full">
             ${renderVisualMockup(currentProject.mockupType)}
           </div>
         `;
       } else if (tabName === 'gallery') {
-        const isAndroid = currentProject.category === 'android';
-        const imgClass = isAndroid ? 'w-full h-80 object-contain bg-ground' : 'w-full h-56 object-cover bg-ground';
-        const gridCols = currentProject.images.length === 1 ? 'grid-cols-1 max-w-2xl mx-auto' : 'grid-cols-1 sm:grid-cols-2';
         mediaStage.innerHTML = `
-          <div class="w-full p-4 sm:p-5 grid ${gridCols} gap-4">
+          <div class="w-full p-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
             ${currentProject.images.map((img, idx) => `
-              <div class="border border-rule bg-panel flex flex-col overflow-hidden rounded-[2px]">
-                <img src="${img}" alt="Captura ${idx + 1} de ${currentProject.title}" class="${imgClass}"
-                     onerror="this.parentElement.innerHTML='<div class=\\'p-6 text-center text-xs font-mono text-muted\\'>Captura esperada en:<br><span class=\\'text-accent-bright\\'>${img}</span></div>'">
+              <div class="rounded-lg overflow-hidden border border-slate-800 bg-slate-900 flex flex-col">
+                <img src="${img}" alt="Captura ${idx + 1}" class="w-full h-48 object-cover"
+                     onerror="this.parentElement.innerHTML='<div class=\\'p-6 text-center text-xs font-mono text-slate-400\\'>Coloca tu captura en:<br><span class=\\'text-emerald-400\\'>${img}</span></div>'">
               </div>
             `).join('')}
           </div>
         `;
       } else if (tabName === 'architecture') {
         mediaStage.innerHTML = `
-          <div class="w-full p-5 sm:p-6 space-y-3 bg-panel">
-            <div class="text-xs font-mono text-accent-bright pb-2 border-b border-rule">Capas del sistema</div>
-            <ol class="divide-y divide-rule border-b border-rule">
-              ${currentProject.architecture.map((item, i) => `
-                <li class="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-2 items-baseline">
-                  <span class="sm:col-span-4 font-mono text-xs font-medium text-ink tabular-nums">0${i + 1}. ${item.layer}</span>
-                  <span class="sm:col-span-8 text-sm text-ink-2">${item.detail}</span>
-                </li>
-              `).join('')}
-            </ol>
+          <div class="w-full p-6 space-y-3">
+            <div class="text-xs font-mono text-emerald-400 uppercase mb-2">Diagrama de Capas del Sistema</div>
+            ${currentProject.architecture.map((item, i) => `
+              <div class="p-3.5 rounded-lg bg-slate-900 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <span class="font-mono text-xs font-semibold text-white">0${i + 1}. ${item.layer}</span>
+                <span class="text-xs text-slate-400">${item.detail}</span>
+              </div>
+            `).join('')}
           </div>
         `;
       }
@@ -1212,23 +823,16 @@
     });
 
     function closeProjectModal() {
-      const activeVideo = document.getElementById('modal-demo-video');
-      if (activeVideo) {
-        activeVideo.pause();
-      }
       modal.classList.add('hidden');
       modal.classList.remove('flex');
       document.body.style.overflow = '';
-      if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
-        lastFocusedEl.focus();
-      }
     }
 
     document.getElementById('close-modal').addEventListener('click', closeProjectModal);
     modal.addEventListener('click', (e) => { if (e.target === modal) closeProjectModal(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeProjectModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeProjectModal(); });
 
-    // Inicializar catálogo
+    // Inicializar
     renderCards();
   </script>
 </body>
